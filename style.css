@@ -5524,7 +5524,6 @@ body.sensory-friendly .diary-svg-icon {
     .error-matrix-table th, .error-matrix-table td { padding: 4px; }
 }
 
-
 /* ===== КНОПКА ПОДЕЛИТЬСЯ ДАННЫМИ ===== */
 .btn-share-progress {
   width: 100%;
@@ -5697,4 +5696,895 @@ body.sensory-friendly .diary-svg-icon {
     flex-direction: column;
     gap: 12px;
   }
+}
+
+/* ============================================================================
+/ 26. ПСИХОЛОГИЧЕСКОЕ ТЕСТИРОВАНИЕ (psych-testing)
+/ ============================================================================ */
+
+/* ===== ПЛИТКА ПСИХОЛОГИЧЕСКОГО ТЕСТИРОВАНИЯ ===== */
+/* Наследует все стили .mode-tile, добавляем только уникальные черты */
+.psych-test-tile {
+  flex: 0 1 100% !important;          /* На всю ширину контейнера */
+  max-width: 960px !important;         /* Ограничиваем ширину как у контейнера */
+  margin: 0 auto !important;           /* Центрируем */
+  min-height: 140px !important;        /* Компактнее, т.к. одна строка */
+  flex-direction: row !important;      /* Иконка слева, текст справа */
+  align-items: center !important;
+  gap: 24px !important;
+  padding: 20px 32px !important;
+  border-color: rgba(139, 92, 246, 0.25) !important;  /* Лёгкий фиолетовый акцент */
+}
+
+/* Иконка в плитке */
+.psych-test-tile .tile-icon {
+  width: 80px !important;
+  height: 80px !important;
+  margin-bottom: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Текст выравниваем по левому краю */
+.psych-test-tile .tile-text {
+align-items: center;
+text-align: center;
+flex: 1;
+}
+
+.psych-test-tile .tile-main {
+  font-size: 24px !important;
+}
+
+.psych-test-tile .tile-sub {
+  font-size: 15px !important;
+}
+
+/* Подсветка иконки при наведении (аналогично другим плиткам) */
+.psych-test-tile:hover .tile-icon svg path,
+.psych-test-tile:hover .tile-icon svg line,
+.psych-test-tile:hover .tile-icon svg circle {
+  stroke: var(--primary-hover);
+  filter: drop-shadow(0 0 6px var(--primary));
+}
+
+/* Тёмная тема — более яркое свечение */
+[data-theme="dark"] .psych-test-tile:hover .tile-icon svg path,
+[data-theme="dark"] .psych-test-tile:hover .tile-icon svg line,
+[data-theme="dark"] .psych-test-tile:hover .tile-icon svg circle {
+  filter: drop-shadow(0 0 8px var(--primary-hover));
+}
+
+/* ===== АДАПТИВНОСТЬ ДЛЯ ПЛИТКИ ТЕСТИРОВАНИЯ ===== */
+@media (max-width: 768px) {
+  .psych-test-tile {
+    min-height: 110px !important;
+    padding: 16px 20px !important;
+    gap: 16px !important;
+  }
+  
+  .psych-test-tile .tile-icon {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  
+  .psych-test-tile .tile-main {
+    font-size: 18px !important;
+  }
+  
+  .psych-test-tile .tile-sub {
+    font-size: 13px !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .psych-test-tile {
+    min-height: 90px !important;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+    border-radius: 18px !important;
+  }
+  
+  .psych-test-tile .tile-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  
+  .psych-test-tile .tile-main {
+    font-size: 15px !important;
+  }
+  
+  .psych-test-tile .tile-sub {
+    font-size: 12px !important;
+  }
+}
+
+/* Sensory-friendly: убираем фиолетовый акцент */
+body.sensory-friendly .psych-test-tile {
+  border-color: var(--border) !important;
+}
+
+body.sensory-friendly .psych-test-tile:hover .tile-icon svg path,
+body.sensory-friendly .psych-test-tile:hover .tile-icon svg line,
+body.sensory-friendly .psych-test-tile:hover .tile-icon svg circle {
+  filter: none;
+}
+
+/* ===== СЕТКА ГЛАВНОГО ЭКРАНА: 4 ПЛИТКИ В РЯД + КНОПКА ТЕСТОВ ===== */
+.home-screen {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;          /* разрешаем перенос для 2-й строки */
+  gap: 16px !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  align-content: flex-start !important; /* строки прижимаются к верху */
+  width: 100%;
+  max-width: 95vw;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  flex: 1;
+  min-height: 0;                       /* снимаем 50vh, высота = контент */
+}
+
+/* --- 4 основные плитки: равные колонки в ОДНОМ ряду --- */
+.mode-tile {
+  flex: 1 1 0 !important;              /* равная ширина, все в одну строку */
+  width: auto !important;
+  max-width: none !important;          /* снимаем ограничение 460px */
+  min-height: 200px !important;        /* компактнее, т.к. 4 в ряд */
+  padding: 18px 14px !important;
+  gap: 8px !important;
+  border-radius: 22px !important;
+}
+
+/* Иконка и текст внутри плиток — чуть компактнее */
+.mode-tile .tile-icon {
+  width: 84px !important;
+  height: 200px !important;
+  margin-bottom: 4px !important;
+}
+
+.mode-tile .tile-main {
+  font-size: 22px !important;
+}
+
+.mode-tile .tile-sub {
+  font-size: 16px !important;
+}
+
+/* --- Кнопка психологического тестирования: вторая строка, прижата к низу --- */
+.psych-test-tile {
+  flex: 0 0 100% !important;           /* вся ширина → перенос на 2-ю строку */
+  max-width: 100% !important;
+  min-height: 164px !important;         /* компактная высота */
+  padding: 12px 280px !important;
+  gap: 0px !important;
+  border-radius: 16px !important;
+  margin-top: auto !important;         /* прижимает к нижнему краю контейнера */
+}
+
+.psych-test-tile .tile-icon {
+  width: 78px !important;
+  height: 78px !important;
+  margin-bottom: 0 !important;
+}
+
+.psych-test-tile .tile-main {
+font-size: 22px !important;
+}
+
+.psych-test-tile .tile-sub {
+  font-size: 16px !important;
+}
+
+/* ===== АДАПТИВ: планшеты (≤1024px) — 2×2 ===== */
+@media (max-width: 1024px) {
+  .mode-tile {
+    flex: 1 1 calc(50% - 12px) !important;  /* 2 в ряд */
+    min-height: 180px !important;
+  }
+}
+
+/* ===== АДАПТИВ: мобильные (≤768px) — колонка ===== */
+@media (max-width: 768px) {
+  .home-screen {
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-top: 12px;
+    padding: 0 12px;
+  }
+
+  .mode-tile {
+    flex: 1 1 auto !important;
+    min-height: 120px !important;
+    padding: 14px 16px !important;
+    border-radius: 18px !important;
+    flex-direction: row !important;    /* иконка слева, текст справа */
+    align-items: center !important;
+    gap: 14px !important;
+  }
+
+  .mode-tile .tile-text {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .mode-tile .tile-icon {
+    width: 48px !important;
+    height: 48px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .mode-tile .tile-main {
+    font-size: 18px !important;
+  }
+
+  .mode-tile .tile-sub {
+    font-size: 12px !important;
+  }
+
+  .psych-test-tile {
+    min-height: 56px !important;
+    padding: 10px 14px !important;
+    margin-top: auto !important;
+  }
+
+  .psych-test-tile .tile-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .psych-test-tile .tile-main {
+    font-size: 14px !important;
+  }
+
+  .psych-test-tile .tile-sub {
+    font-size: 11px !important;
+  }
+}
+
+/* ===== АДАПТИВ: маленькие мобильные (≤500px) ===== */
+@media (max-width: 500px) {
+  .home-screen {
+    gap: 8px !important;
+  }
+
+  .mode-tile {
+    min-height: 90px !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    gap: 10px !important;
+  }
+
+  .mode-tile .tile-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  .mode-tile .tile-main {
+    font-size: 15px !important;
+  }
+
+  .mode-tile .tile-sub {
+    font-size: 11px !important;
+  }
+
+  .psych-test-tile {
+    min-height: 48px !important;
+    padding: 8px 12px !important;
+    gap: 10px !important;
+  }
+
+  .psych-test-tile .tile-icon {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .psych-test-tile .tile-main {
+    font-size: 13px !important;
+  }
+
+  .psych-test-tile .tile-sub {
+    font-size: 10px !important;
+  }
+}
+
+/* Модальное окно выбора тестов */
+.psych-modal {
+max-width: 800px !important;
+width: 95% !important;
+max-height: 90vh;
+display: flex;
+flex-direction: column;
+padding: 28px !important;
+overflow: hidden;
+}
+
+.psych-modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.psych-modal-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.psych-disclaimer {
+  background: rgba(247, 37, 133, 0.08);
+  border: 1px solid rgba(247, 37, 133, 0.3);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.psych-disclaimer .disclaimer-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Карточки тестов */
+.psych-tests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+}
+
+.psych-test-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: all 0.2s ease;
+}
+
+.psych-test-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.15);
+  transform: translateX(3px);
+}
+
+.psych-test-card .test-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
+}
+
+.psych-test-card .test-info {
+  flex: 1;
+}
+
+.psych-test-card .test-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.psych-test-card .test-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.psych-test-card .test-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.psych-test-card .test-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.psych-test-card .test-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.psych-test-card .test-status.completed {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+/* Кнопки в модалке тестирования */
+.psych-modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.psych-btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.psych-btn-primary {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  flex: 1;
+  justify-content: center;
+}
+
+.psych-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+}
+
+.psych-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.psych-btn-secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.psych-btn-secondary:hover {
+  border-color: var(--primary);
+  background: rgba(67, 97, 238, 0.05);
+}
+
+.psych-btn-danger {
+  background: transparent;
+  color: var(--danger);
+  border: 2px solid var(--danger);
+}
+
+.psych-btn-danger:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* Экран прохождения теста */
+.psych-question-container {
+flex: 1;
+display: flex;
+flex-direction: column;
+overflow-y: auto;
+overflow-x: hidden;
+}
+
+.psych-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.psych-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #a855f7);
+  border-radius: 3px;
+  transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.psych-question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.psych-question-counter {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.psych-question-test-name {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+  padding: 4px 10px;
+  background: rgba(67, 97, 238, 0.1);
+  border-radius: 6px;
+}
+
+.psych-question-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  min-height: 60px;
+}
+
+.psych-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.psych-option {
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: var(--text);
+  text-align: left;
+}
+
+.psych-option:hover {
+border-color: var(--primary);
+background: rgba(67, 97, 238, 0.05);
+}
+
+.psych-option.selected {
+  border-color: var(--primary);
+  background: rgba(67, 97, 238, 0.12);
+  font-weight: 600;
+}
+
+.psych-option.selected::before {
+  content: '✓ ';
+  color: var(--primary);
+}
+
+/* Навигация по вопросам */
+.psych-nav-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.psych-nav-btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.psych-nav-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.psych-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.psych-nav-btn-next {
+  margin-left: auto;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border: none;
+}
+
+.psych-nav-btn-next:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+/* Экран результатов */
+.psych-results-container {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.psych-result-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.psych-result-card h4 {
+  font-size: 15px;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.psych-result-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.psych-score-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.psych-score-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+
+.psych-score-fill.low { background: var(--success); }
+.psych-score-fill.medium { background: var(--warning); }
+.psych-score-fill.high { background: var(--danger); }
+
+.psych-score-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 60px;
+}
+
+.psych-interpretation {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding: 10px;
+  background: rgba(67, 97, 238, 0.05);
+  border-radius: 8px;
+}
+
+.psych-complex-report {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.psych-complex-report h3 {
+  font-size: 16px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.psych-complex-report p {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+  .mode-tile {
+    min-height: 140px !important;
+    padding: 16px !important;
+  }
+
+  .tile-icon {
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  .tile-main {
+    font-size: 20px !important;
+  }
+
+  .tile-sub {
+    font-size: 13px !important;
+  }
+
+  .psych-test-btn {
+    padding: 14px 16px;
+    font-size: 15px;
+    border-radius: 14px;
+  }
+
+  .psych-test-btn .psych-btn-title {
+    font-size: 15px;
+  }
+
+  .psych-modal {
+    padding: 20px !important;
+    width: 98% !important;
+  }
+
+  .psych-question-text {
+    font-size: 16px;
+  }
+
+  .psych-modal-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .home-screen {
+    gap: 10px !important;
+  }
+
+  .mode-tile {
+    min-height: 120px !important;
+    padding: 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .tile-icon {
+    width: 48px !important;
+    height: 48px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .tile-main {
+    font-size: 18px !important;
+  }
+
+  .tile-sub {
+    font-size: 12px !important;
+  }
+
+  .psych-test-btn {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .psych-test-btn .psych-btn-icon {
+    font-size: 22px;
+  }
+
+  .psych-test-btn .psych-btn-title {
+    font-size: 14px;
+  }
+
+  .psych-test-btn .psych-btn-subtitle {
+    font-size: 11px;
+  }
+
+  .psych-question-text {
+    font-size: 15px;
+    min-height: 50px;
+  }
+
+  .psych-option {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+}
+
+/* Sensory-friendly режим */
+body.sensory-friendly .psych-test-btn {
+  animation: none !important;
+}
+
+body.sensory-friendly .psych-test-btn::before {
+  animation: none !important;
+  display: none;
+}
+
+/* Тёмная тема */
+[data-theme="dark"] .psych-test-card {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .psych-test-card:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+[data-theme="dark"] .psych-option {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .psych-option:hover,
+[data-theme="dark"] .psych-option.selected {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+/* Скроллбар для списка тестов */
+.psych-tests-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.psych-tests-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.psych-tests-list::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* Печатный стиль для PDF */
+.psych-pdf-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 30px;
+  color: #212529;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.psych-pdf-container h1 {
+  font-size: 20px;
+  color: #4361ee;
+  border-bottom: 2px solid #4361ee;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.psych-pdf-container h2 {
+  font-size: 16px;
+  color: #333;
+  margin: 16px 0 8px;
+}
+
+.psych-pdf-container .pdf-disclaimer {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 11px;
+  margin: 16px 0;
+}
+
+.psych-pdf-container .pdf-test-result {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.psych-pdf-container .pdf-score {
+  font-weight: 700;
+  font-size: 14px;
 }
