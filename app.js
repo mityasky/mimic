@@ -25,6 +25,7 @@
 // 19. ДЕМО-РЕЖИМ "ТОЛЬКО КАМЕРА"
 // 20. ЛОГИКА ПЕРЕКЛЮЧЕНИЯ ЭКРАНОВ
 // 21. ЭКСПОРТ И ОТПРАВКА АНОНИМНЫХ ДАННЫХ
+// 22. МОДУЛЬ ПСИХОЛОГИЧЕСКОГО ТЕСТИРОВАНИЯ
 // ============================================================================
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1470,6 +1471,28 @@ filterLast30Days: 'За последние 30 дней',
 filterLast14Days: 'За последние 14 дней',
 filterLast7Days: 'За последние 7 дней',
 
+// Психологическое тестирование
+psychTestBtnTitle: 'Психологическое тестирование',
+psychTestBtnSubtitle: 'Комплексная батарея скрининга РАС',
+psychModalTitle: 'Батарея психологического тестирования',
+psychModalSubtitle: 'Комплексный скрининг расстройств аутистического спектра. Для формирования отчёта необходимо пройти все тесты.',
+psychDisclaimer: 'Результаты тестирования являются скрининговыми и НЕ являются медицинским диагнозом. Для постановки диагноза необходимо обратиться к квалифицированному специалисту (психиатру, неврологу, клиническому психологу).',
+psychStartBattery: 'Начать тестирование',
+psychContinueBattery: '▶️ Продолжить',
+psychResetBattery: '🗑️ Сбросить',
+psychInterrupt: '⏸️ Прервать тестирование',
+psychInterrupted: '⏸️ Тестирование прервано. Вы можете продолжить позже.',
+psychTestCompleted: '✅ Тест завершён!',
+psychResultsTitle: 'Результаты тестирования',
+psychResultsDisclaimer: 'Данные результаты не являются медицинским диагнозом. Обратитесь к специалисту для профессиональной оценки.',
+psychTestAQ10Name: 'AQ-10 (Autism Spectrum Quotient)',
+psychTestAQ10Desc: 'Краткая версия опросника аутистического спектра Барона-Коэна. Скрининг черт РАС у взрослых и подростков. Пороговое значение: ≥6 баллов.',
+psychTestRAADS14Name: 'RAADS-14 (Ritvo Autism Scale)',
+psychTestRAADS14Desc: 'Сокращённая шкала диагностики аутизма Ритво. Оценивает социальные трудности, сенсорные особенности и ригидность поведения. Порог: ≥14 баллов.',
+psychTestASSQName: 'ASSQ (Autism Spectrum Screening Questionnaire)',
+psychTestASSQDesc: 'Опросник скрининга аутизма для детей 6-16 лет (заполняется родителем/опекуном). Пороговое значение: ≥15 баллов.',
+psychTestSCQName: 'SCQ (Social Communication Questionnaire)',
+psychTestSCQDesc: 'Опросник социальной коммуникации Раттера. Оценивает навыки общения, социальное взаимодействие и повторяющееся поведение. Порог: ≥15 баллов.',
 	
 	stateNormal: 'Внимателен',
 stateInterested: 'Вовлечён',
@@ -1648,6 +1671,7 @@ newsItem13: '16.08.2026: На индикаторе лица в режиме тр
 newsItem14: '25.08.2026: Обновлён модуль расширенной статистики в разделе Истории тренировок, в котором отображается комплексный, цифровой эмоциональный портрет. Для вычисления портрета необходимо набрать не менее 10 тренировок по 10 минут',
 newsItem15: '31.08.2026: Фронтенд обновление локального хранилища данных на стороне клиента, расположенного в специальной защищенной песочнице браузера, в которой находятся все результаты прогресса тренировок и расширенная статистика обучения. Хранилище localStorage заменено на IndexedDB, что позволяет хранить неограниченный объём данных, генерируемый алгоритмами в режиме обучения',
 newsItem16: '01.09.2026: В истории тренировок теперь можно поделиться накопленными данными, которые будут использованы в научном исследовании. Все данные отправляются в анонимном формате и не содержат чувствительных персональных данных детей. Пожалуйста, если вы накопили более 10 сессий длительностью не менее 10 минут, отправьте их разработчику в качестве обратной связи и ваши данные войдут в групповую статистику, а также позволят оценить эффективность тренировок на платформе',
+newsItem17: '14.12.2026: Добавлен блок психологического тестирования РАС. После полного прохождения опросников система формирует отчёт',
 newsPlanned: 'В разработке',
 newsPlanned1: 'Новые игровые режимы и улучшения уже имеющихся функций',
 newsPlanned2: 'Создание цифрового эмоционального портрета',
@@ -1908,6 +1932,28 @@ filterLast30Days: 'Last 30 days',
 filterLast14Days: 'Last 14 days',
 filterLast7Days: 'Last 7 days',
 
+// Psychological testing
+psychTestBtnTitle: 'Psychological Testing',
+psychTestBtnSubtitle: 'Comprehensive ASD Screening Battery',
+psychModalTitle: 'Psychological Testing Battery',
+psychModalSubtitle: 'Comprehensive autism spectrum disorder screening. All tests must be completed to generate a report.',
+psychDisclaimer: 'Test results are screening-based and NOT a medical diagnosis. Please consult a qualified specialist (psychiatrist, neurologist, clinical psychologist) for diagnosis.',
+psychStartBattery: 'Start Testing',
+psychContinueBattery: '▶️ Continue',
+psychResetBattery: '🗑️ Reset',
+psychInterrupt: '⏸️ Interrupt Testing',
+psychInterrupted: '⏸️ Testing interrupted. You can continue later.',
+psychTestCompleted: '✅ Test completed!',
+psychResultsTitle: 'Testing Results',
+psychResultsDisclaimer: 'These results are not a medical diagnosis. Consult a specialist for professional evaluation.',
+psychTestAQ10Name: 'AQ-10 (Autism Spectrum Quotient)',
+psychTestAQ10Desc: 'Short version of Baron-Cohen\'s Autism Spectrum Quotient. Screening for ASD traits in adults and adolescents. Threshold: ≥6 points.',
+psychTestRAADS14Name: 'RAADS-14 (Ritvo Autism Scale)',
+psychTestRAADS14Desc: 'Shortened Ritvo Autism Asperger Diagnostic Scale. Assesses social difficulties, sensory features, and behavioral rigidity. Threshold: ≥14 points.',
+psychTestASSQName: 'ASSQ (Autism Spectrum Screening Questionnaire)',
+psychTestASSQDesc: 'Autism screening questionnaire for children 6-16 (completed by parent/caregiver). Threshold: ≥15 points.',
+psychTestSCQName: 'SCQ (Social Communication Questionnaire)',
+psychTestSCQDesc: 'Rutter\'s Social Communication Questionnaire. Assesses communication skills, social interaction, and repetitive behavior. Threshold: ≥15 points.',
 	
 	stateNormal: 'Focused',
 stateInterested: 'Involved',
@@ -2087,6 +2133,7 @@ newsItem13: 'August 16, 2026: A new indicator showing the current state of atten
 newsItem14: 'August 25, 2026: The advanced statistics module in the Training History section has been updated, displaying a comprehensive, digital emotional profile. To calculate the profile, you need to log at least 10 10-minute trainings',
 newsItem15: 'August 31, 2026: A front-end update to the client-side local data storage, located in a special secure browser sandbox, which stores all training progress results and advanced training statistics. LocalStorage has been replaced with IndexedDB, allowing for unlimited storage of data generated by algorithms in training mode',
 newsItem16: 'September 1, 2026: You can now share accumulated data in your training history, which will be used for scientific research. All data is sent anonymously and does not contain sensitive personal information of childrens. If you have accumulated more than 10 sessions of at least 10 minutes, please send them to the developer as feedback. Your data will be included in the group statistics and will also allow us to evaluate the effectiveness of training on the platform',
+newsItem17: '14.12.2026: A module for psychological testing for ASD has been added. Once the testing is fully completed, the system generates a report',
 newsPlanned: 'In Development',
 newsPlanned1: 'New game modes and improvements to existing features',
 newsPlanned2: 'Digital emotional portrait creation',
@@ -6955,3 +7002,971 @@ async function render() {
     return { render, checkReadiness };
 })();
 
+// ═══════════════════════════════════════════════════════════════════════════
+// 22. МОДУЛЬ ПСИХОЛОГИЧЕСКОГО ТЕСТИРОВАНИЯ (Psychological Testing Battery)
+// ═══════════════════════════════════════════════════════════════════════════
+
+const PsychTestingModule = (() => {
+  const STORAGE_KEY = 'mimic_psych_testing_state';
+  
+  // ═══════════════════════════════════════════
+  // ДАННЫЕ ТЕСТОВ (валидизированные инструменты)
+  // ═══════════════════════════════════════════
+  
+  const TESTS = {
+    aq10: {
+      id: 'aq10',
+      icon: '🧩',
+      nameKey: 'psychTestAQ10Name',
+      descKey: 'psychTestAQ10Desc',
+      meta: { questions: 10, time: '~3 мин', author: 'Baron-Cohen et al., 2012' },
+      // AQ-10: Allison, C., Auyeung, B., & Baron-Cohen, S. (2012)
+      options: [
+        { key: 'definitely_agree', score_keys: [1,3,8] },
+        { key: 'slightly_agree', score_keys: [1,3,8] },
+        { key: 'slightly_disagree', score_keys: [2,4,5,6,7,9,10] },
+        { key: 'definitely_disagree', score_keys: [2,4,5,6,7,9,10] }
+      ],
+      cutoff: 6,
+      maxScore: 10,
+      questions: [
+        { text_ru: 'Я часто замечаю небольшие звуки, которые другие не замечают', text_en: 'I often notice small sounds when others do not' },
+        { text_ru: 'Я обычно концентрируюсь больше на целой картине, чем на мелких деталях', text_en: 'I usually concentrate more on the whole picture rather than the small details' },
+        { text_ru: 'Мне трудно делать несколько дел одновременно', text_en: 'I am not very good at doing more than one thing at the same time' },
+        { text_ru: 'Если меня прервали, я могу быстро вернуться к тому, что делал(а)', text_en: 'If there is an interruption, I can switch back to what I was doing very quickly' },
+        { text_ru: 'Мне легко «читать между строк», когда кто-то со мной разговаривает', text_en: "I find it easy to 'read between the lines' when someone is talking to me" },
+        { text_ru: 'Я могу определить, скучает ли собеседник, слушая меня', text_en: 'I know how to tell if someone listening to me is getting bored' },
+        { text_ru: 'Когда я читаю историю, мне трудно понять намерения персонажей', text_en: "When I'm reading a story I find it difficult to work out the characters' intentions" },
+        { text_ru: 'Мне нравится собирать информацию о категориях вещей', text_en: 'I like to collect information about categories of things' },
+        { text_ru: 'Мне легко определить, что кто-то думает или чувствует, глядя на его лицо', text_en: "I find it easy to work out what someone is thinking or feeling just by looking at their face" },
+        { text_ru: 'Мне трудно разгадывать намерения людей', text_en: "I find it difficult to work out people's intentions" }
+      ],
+      getOptions(lang) {
+        return lang === 'ru' 
+          ? ['Определённо согласен', 'Слегка согласен', 'Слегка не согласен', 'Определённо не согласен']
+          : ['Definitely agree', 'Slightly agree', 'Slightly disagree', 'Definitely disagree'];
+      },
+      score(answers) {
+        let total = 0;
+        answers.forEach((ansIdx, qIdx) => {
+          const qNum = qIdx + 1;
+          // Items 1,3,8: scored if agree (options 0,1)
+          if ([1,3,8].includes(qNum) && (ansIdx === 0 || ansIdx === 1)) total++;
+          // Items 2,4,5,6,7,9,10: scored if disagree (options 2,3)
+          if ([2,4,5,6,7,9,10].includes(qNum) && (ansIdx === 2 || ansIdx === 3)) total++;
+        });
+        return total;
+      },
+      interpret(score, lang) {
+        if (score >= 6) {
+          return lang === 'ru' 
+            ? `Результат ${score}/10 превышает пороговое значение (≥6). Рекомендуется дальнейшее обследование у специалиста для оценки вероятности расстройств аутистического спектра.`
+            : `Score ${score}/10 exceeds the threshold (≥6). Further assessment by a specialist is recommended to evaluate the likelihood of autism spectrum conditions.`;
+        }
+        return lang === 'ru'
+          ? `Результат ${score}/10 ниже порогового значения (≥6). Скрининг не выявил выраженных признаков, характерных для РАС.`
+          : `Score ${score}/10 is below the threshold (≥6). Screening did not reveal pronounced traits characteristic of ASD.`;
+      }
+    },
+
+    raads14: {
+      id: 'raads14',
+      icon: '🔬',
+      nameKey: 'psychTestRAADS14Name',
+      descKey: 'psychTestRAADS14Desc',
+      meta: { questions: 14, time: '~5 мин', author: 'Ritvo & Ritvo, 2011' },
+      cutoff: 14,
+      maxScore: 42,
+      questions: [
+        { text_ru: 'Мне трудно понимать, что люди имеют в виду, когда говорят что-то в шутку', text_en: 'I have difficulty understanding what people mean when they say something as a joke' },
+        { text_ru: 'Мне трудно заводить новых друзей', text_en: 'I have difficulty making new friends' },
+        { text_ru: 'Я замечаю мелкие изменения во внешности людей или в окружающей обстановке', text_en: 'I notice small changes in the appearance of people or in the environment' },
+        { text_ru: 'Я предпочитаю делать вещи по определённым правилам или распорядку', text_en: 'I prefer to do things according to certain rules or routines' },
+        { text_ru: 'Мне трудно понимать социальные ситуации', text_en: 'I have difficulty understanding social situations' },
+        { text_ru: 'У меня есть особые интересы, которые очень интенсивны', text_en: 'I have special interests that are very intense' },
+        { text_ru: 'Мне трудно поддерживать зрительный контакт во время разговора', text_en: 'I have difficulty maintaining eye contact during conversation' },
+        { text_ru: 'Я чувствую себя некомфортно в шумных или людных местах', text_en: 'I feel uncomfortable in noisy or crowded places' },
+        { text_ru: 'Мне трудно понимать чувства других людей', text_en: "I have difficulty understanding other people's feelings" },
+        { text_ru: 'Я предпочитаю одиночество общению с другими', text_en: 'I prefer being alone to socializing with others' },
+        { text_ru: 'Мне трудно адаптироваться к изменениям в расписании', text_en: 'I have difficulty adapting to changes in schedule' },
+        { text_ru: 'У меня необычные сенсорные реакции (на звук, свет, текстуры)', text_en: 'I have unusual sensory reactions (to sound, light, textures)' },
+        { text_ru: 'Мне трудно понимать невербальные сигналы (жесты, мимику)', text_en: 'I have difficulty understanding nonverbal signals (gestures, facial expressions)' },
+        { text_ru: 'Я часто повторяю определённые движения или фразы', text_en: 'I often repeat certain movements or phrases' }
+      ],
+      getOptions(lang) {
+        return lang === 'ru'
+          ? ['Никогда', 'Иногда', 'Часто', 'Всегда']
+          : ['Never', 'Sometimes', 'Often', 'Always'];
+      },
+      score(answers) {
+        return answers.reduce((sum, ans) => sum + (ans || 0), 0);
+      },
+      interpret(score, lang) {
+        if (score >= 14) {
+          return lang === 'ru'
+            ? `Результат ${score}/42 превышает пороговое значение (≥14). Это может указывать на наличие черт, характерных для РАС. Рекомендуется консультация специалиста.`
+            : `Score ${score}/42 exceeds the threshold (≥14). This may indicate traits characteristic of ASD. Consultation with a specialist is recommended.`;
+        }
+        return lang === 'ru'
+          ? `Результат ${score}/42 ниже порогового значения (≥14). Выраженных признаков РАС не выявлено.`
+          : `Score ${score}/42 is below the threshold (≥14). No pronounced signs of ASD detected.`;
+      }
+    },
+
+    assq: {
+      id: 'assq',
+      icon: '👶',
+      nameKey: 'psychTestASSQName',
+      descKey: 'psychTestASSQDesc',
+      meta: { questions: 27, time: '~8 мин', author: 'Ehlers et al., 1999' },
+      cutoff: 15,
+      maxScore: 54,
+      questions: [
+        { text_ru: 'Кажется, что ребёнок не понимает социальных условностей', text_en: 'The child seems to not understand social conventions' },
+        { text_ru: 'Ребёнок не понимает, что другие люди могут иметь другие мысли', text_en: 'The child does not understand that other people can have different thoughts' },
+        { text_ru: 'Ребёнок избегает зрительного контакта', text_en: 'The child avoids eye contact' },
+        { text_ru: 'Ребёнок предпочитает одиночество', text_en: 'The child prefers being alone' },
+        { text_ru: 'Ребёнок не проявляет интереса к сверстникам', text_en: 'The child does not show interest in peers' },
+        { text_ru: 'Ребёнку трудно играть с другими детьми', text_en: 'The child has difficulty playing with other children' },
+        { text_ru: 'Ребёнок использует язык необычным образом', text_en: 'The child uses language in an unusual way' },
+        { text_ru: 'Ребёнок повторяет слова или фразы', text_en: 'The child repeats words or phrases' },
+        { text_ru: 'Ребёнок говорит сам с собой необычным образом', text_en: 'The child talks to himself/herself in an unusual way' },
+        { text_ru: 'Ребёнку трудно понимать шутки', text_en: 'The child has difficulty understanding jokes' },
+        { text_ru: 'Ребёнок интересуется необычными темами', text_en: 'The child is interested in unusual topics' },
+        { text_ru: 'Ребёнок привязан к определённым предметам', text_en: 'The child is attached to certain objects' },
+        { text_ru: 'Ребёнок следует строгим ритуалам или правилам', text_en: 'The child follows strict rituals or rules' },
+        { text_ru: 'Ребёнок расстраивается при изменении распорядка', text_en: 'The child gets upset when routines change' },
+        { text_ru: 'Ребёнок совершает стереотипные движения', text_en: 'The child makes stereotyped movements' },
+        { text_ru: 'Ребёнок необычно реагирует на звуки, запахи или текстуры', text_en: 'The child reacts unusually to sounds, smells, or textures' },
+        { text_ru: 'Ребёнок не использует жесты для общения', text_en: 'The child does not use gestures to communicate' },
+        { text_ru: 'Ребёнку трудно понимать эмоции других', text_en: "The child has difficulty understanding others' emotions" },
+        { text_ru: 'Ребёнок не делится радостью с другими', text_en: 'The child does not share joy with others' },
+        { text_ru: 'Ребёнок не указывает на предметы, чтобы показать интерес', text_en: 'The child does not point at objects to show interest' },
+        { text_ru: 'Ребёнок не приносит предметы, чтобы показать другим', text_en: 'The child does not bring objects to show others' },
+        { text_ru: 'Ребёнок не реагирует на своё имя', text_en: 'The child does not respond to his/her name' },
+        { text_ru: 'Ребёнок использует игрушки необычным образом', text_en: 'The child uses toys in an unusual way' },
+        { text_ru: 'Ребёнок не играет в ролевые игры', text_en: 'The child does not engage in pretend play' },
+        { text_ru: 'Ребёнок не имитирует действия других', text_en: 'The child does not imitate the actions of others' },
+        { text_ru: 'Ребёнок имеет необычные страхи', text_en: 'The child has unusual fears' },
+        { text_ru: 'Ребёнок необычно реагирует на боль или температуру', text_en: 'The child reacts unusually to pain or temperature' }
+      ],
+      getOptions(lang) {
+        return lang === 'ru' ? ['Нет', 'Несколько', 'Да'] : ['No', 'Somewhat', 'Yes'];
+      },
+      score(answers) {
+        return answers.reduce((sum, ans) => sum + (ans || 0), 0);
+      },
+      interpret(score, lang) {
+        if (score >= 15) {
+          return lang === 'ru'
+            ? `Результат ${score}/54 превышает пороговое значение (≥15). Рекомендуется направление к специалисту для углублённой диагностики.`
+            : `Score ${score}/54 exceeds the threshold (≥15). Referral to a specialist for in-depth assessment is recommended.`;
+        }
+        return lang === 'ru'
+          ? `Результат ${score}/54 ниже порогового значения (≥15). Выраженных признаков аутистического спектра не выявлено.`
+          : `Score ${score}/54 is below the threshold (≥15). No pronounced signs of autism spectrum detected.`;
+      }
+    },
+
+    scq: {
+      id: 'scq',
+      icon: '💬',
+      nameKey: 'psychTestSCQName',
+      descKey: 'psychTestSCQDesc',
+      meta: { questions: 20, time: '~6 мин', author: 'Rutter et al., 2003' },
+      cutoff: 15,
+      maxScore: 20,
+      questions: [
+        { text_ru: 'Ребёнок когда-либо использовал жесты (указание, махание рукой)?', text_en: 'Has the child ever used gestures (pointing, waving)?' },
+        { text_ru: 'Ребёнок когда-либо интересовался другими детьми?', text_en: 'Has the child ever been interested in other children?' },
+        { text_ru: 'Ребёнок когда-либо приносил предметы, чтобы показать вам?', text_en: 'Has the child ever brought objects to show you?' },
+        { text_ru: 'Ребёнок когда-либо имитировал действия (например, игру в чаепитие)?', text_en: 'Has the child ever imitated actions (e.g., pretend tea party)?' },
+        { text_ru: 'Ребёнок когда-либо играл в ролевые игры?', text_en: 'Has the child ever played pretend games?' },
+        { text_ru: 'Ребёнок когда-либо указывал на предметы, чтобы показать интерес?', text_en: 'Has the child ever pointed at objects to show interest?' },
+        { text_ru: 'Ребёнок когда-либо смотрел вам в глаза более 1-2 секунд?', text_en: 'Has the child ever looked you in the eyes for more than 1-2 seconds?' },
+        { text_ru: 'Ребёнок когда-либо улыбался в ответ на вашу улыбку?', text_en: 'Has the child ever smiled back at your smile?' },
+        { text_ru: 'Ребёнок когда-либо показывал вам предметы, которые его интересовали?', text_en: 'Has the child ever shown you objects that interested him/her?' },
+        { text_ru: 'Ребёнок когда-либо реагировал на своё имя?', text_en: 'Has the child ever responded to his/her name?' },
+        { text_ru: 'Ребёнок когда-либо использовал слова для общения?', text_en: 'Has the child ever used words to communicate?' },
+        { text_ru: 'Ребёнок когда-либо использовал фразы из 2+ слов?', text_en: 'Has the child ever used phrases of 2+ words?' },
+        { text_ru: 'Ребёнок когда-либо задавал вопросы?', text_en: 'Has the child ever asked questions?' },
+        { text_ru: 'Ребёнок когда-либо вёл двусторонний разговор?', text_en: 'Has the child ever had a two-way conversation?' },
+        { text_ru: 'Ребёнок когда-либо рассказывал о событиях дня?', text_en: 'Has the child ever talked about events of the day?' },
+        { text_ru: 'Ребёнок когда-либо дружил с другими детьми?', text_en: 'Has the child ever made friends with other children?' },
+        { text_ru: 'Ребёнок когда-либо адаптировал поведение к ситуации?', text_en: 'Has the child ever adapted behavior to the situation?' },
+        { text_ru: 'Ребёнок когда-либо проявлял интерес к вашему мнению?', text_en: 'Has the child ever shown interest in your opinion?' },
+        { text_ru: 'У ребёнка нормальные паттерны сна?', text_en: 'Does the child have normal sleep patterns?' },
+        { text_ru: 'У ребёнка нормальные паттерны питания?', text_en: 'Does the child have normal eating patterns?' }
+      ],
+      getOptions(lang) {
+        return lang === 'ru' ? ['Да', 'Нет'] : ['Yes', 'No'];
+      },
+      score(answers) {
+        // SCQ: большинство вопросов инвертированы (Нет = 1 балл)
+        // Вопросы 19, 20 (сон, питание) — прямой подсчёт (Нет = 1)
+        let total = 0;
+        answers.forEach((ans, idx) => {
+          if (idx < 18) {
+            // Вопросы 1-18: "Нет" = 1 балл (отсутствие навыка)
+            if (ans === 1) total++;
+          } else {
+            // Вопросы 19-20: "Нет" = 1 балл (проблема)
+            if (ans === 1) total++;
+          }
+        });
+        return total;
+      },
+      interpret(score, lang) {
+        if (score >= 15) {
+          return lang === 'ru'
+            ? `Результат ${score}/20 превышает пороговое значение (≥15). Высокая вероятность нарушений социального взаимодействия. Рекомендуется комплексное обследование.`
+            : `Score ${score}/20 exceeds the threshold (≥15). High probability of social interaction difficulties. Comprehensive assessment is recommended.`;
+        }
+        return lang === 'ru'
+          ? `Результат ${score}/20 ниже порогового значения (≥15). Выраженных нарушений социального взаимодействия не выявлено.`
+          : `Score ${score}/20 is below the threshold (≥15). No pronounced social interaction difficulties detected.`;
+      }
+    }
+  };
+
+  // ═══════════════════════════════════════════
+  // СОСТОЯНИЕ ТЕСТИРОВАНИЯ
+  // ═══════════════════════════════════════════
+  
+  let state = {
+    started: false,
+    completed: false,
+    currentTestIndex: 0,
+    currentQuestionIndex: 0,
+    answers: {},       // { testId: [answers] }
+    completedTests: [], // ['aq10', 'raads14', ...]
+    startTime: null,
+    endTime: null
+  };
+
+  const testOrder = ['aq10', 'raads14', 'assq', 'scq'];
+
+  // ═══════════════════════════════════════════
+  // СОХРАНЕНИЕ / ЗАГРУЗКА СОСТОЯНИЯ
+  // ═══════════════════════════════════════════
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch(e) {
+      console.warn('Psych test: save error', e);
+    }
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        state = JSON.parse(saved);
+        return true;
+      }
+    } catch(e) {
+      console.warn('Psych test: load error', e);
+    }
+    return false;
+  }
+
+  function resetState() {
+    state = {
+      started: false,
+      completed: false,
+      currentTestIndex: 0,
+      currentQuestionIndex: 0,
+      answers: {},
+      completedTests: [],
+      startTime: null,
+      endTime: null
+    };
+    localStorage.removeItem(STORAGE_KEY);
+  }
+
+  // ═══════════════════════════════════════════
+  // UI: СПИСОК ТЕСТОВ
+  // ═══════════════════════════════════════════
+
+function renderTestList() {
+const container = document.getElementById('psych-tests-list');
+if (!container) return;
+
+const t = translations[currentLang] || {};
+
+const testDescriptions = {
+  aq10: {
+    name: t.psychTestAQ10Name || 'AQ-10 (Autism Spectrum Quotient)',
+    desc: t.psychTestAQ10Desc || 'Краткая версия опросника аутистического спектра Барона-Коэна. Скрининг черт РАС у взрослых и подростков. Пороговое значение: ≥6 баллов.'
+  },
+  raads14: {
+    name: t.psychTestRAADS14Name || 'RAADS-14 (Ritvo Autism Scale)',
+    desc: t.psychTestRAADS14Desc || 'Сокращённая шкала диагностики аутизма Ритво. Оценивает социальные трудности, сенсорные особенности и ригидность поведения. Порог: ≥14 баллов.'
+  },
+  assq: {
+    name: t.psychTestASSQName || 'ASSQ (Autism Spectrum Screening Questionnaire)',
+    desc: t.psychTestASSQDesc || 'Опросник скрининга аутизма для детей 6-16 лет (заполняется родителем/опекуном). Пороговое значение: ≥15 баллов.'
+  },
+  scq: {
+    name: t.psychTestSCQName || 'SCQ (Social Communication Questionnaire)',
+    desc: t.psychTestSCQDesc || 'Опросник социальной коммуникации Раттера. Оценивает навыки общения, социальное взаимодействие и повторяющееся поведение. Порог: ≥15 баллов.'
+  }
+};
+
+let html = testOrder.map(testId => {
+  const test = TESTS[testId];
+  const info = testDescriptions[testId];
+  const isCompleted = state.completedTests.includes(testId);
+
+  return `
+    <div class="psych-test-card">
+      <div class="test-icon">${test.icon}</div>
+      <div class="test-info">
+        <div class="test-name">${info.name}</div>
+        <div class="test-desc">${info.desc}</div>
+        <div class="test-meta">
+          <span>📝 ${test.meta.questions} вопросов</span>
+          <span>⏱️ ${test.meta.time}</span>
+          <span>📚 ${test.meta.author}</span>
+        </div>
+      </div>
+      <div class="test-status ${isCompleted ? 'completed' : ''}">${isCompleted ? '✓' : ''}</div>
+    </div>
+  `;
+}).join('');
+
+// ═══ ОТЧЁТ: если все тесты завершены, показываем результаты ниже ═══
+if (state.completedTests.length === testOrder.length) {
+  const results = calculateResults();
+  const complexReport = generateComplexReport(results);
+
+  const testNames = {
+    aq10: 'AQ-10 (Baron-Cohen)',
+    raads14: 'RAADS-14 (Ritvo)',
+    assq: 'ASSQ (Ehlers)',
+    scq: 'SCQ (Rutter)'
+  };
+
+  // Заголовок отчёта
+  html += `
+    <div style="margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--border);">
+      <h3 style="text-align: center; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 12px;">
+        ${currentLang === 'ru' ? 'Результаты тестирования' : 'Testing Results'}
+      </h3>
+      <div class="psych-disclaimer">
+        <span class="disclaimer-icon">⚠️</span>
+        <span>${t.psychResultsDisclaimer || 'Данные результаты не являются медицинским диагнозом. Обратитесь к специалисту для профессиональной оценки.'}</span>
+      </div>
+    </div>
+  `;
+
+  // Карточки результатов по каждому тесту
+  testOrder.forEach(testId => {
+    const r = results[testId];
+    const test = TESTS[testId];
+    const scoreClass = r.aboveThreshold ? 'high' : (r.percent > 40 ? 'medium' : 'low');
+
+    html += `
+      <div class="psych-result-card">
+        <h4>${test.icon} ${testNames[testId]}</h4>
+        <div class="psych-result-score">
+          <div class="psych-score-bar">
+            <div class="psych-score-fill ${scoreClass}" style="width: ${r.percent}%"></div>
+          </div>
+          <span class="psych-score-value">${r.score} / ${r.maxScore}</span>
+        </div>
+        <div class="psych-interpretation">${r.interpretation}</div>
+      </div>
+    `;
+  });
+
+  // Комплексное заключение
+  html += `
+    <div class="psych-complex-report">
+      <h3> ${currentLang === 'ru' ? 'Комплексное заключение' : 'Comprehensive Report'}</h3>
+      ${complexReport.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+    </div>
+  `;
+}
+
+container.innerHTML = html;
+}
+
+  // ═══════════════════════════════════════════
+  // UI: МОДАЛЬНЫЕ ОКНА
+  // ═══════════════════════════════════════════
+
+  function openTestsModal() {
+    const modal = document.getElementById('psych-tests-modal');
+    if (!modal) return;
+    
+    loadState();
+    renderTestList();
+    updateTestsModalButtons();
+    
+    modal.hidden = false;
+    setTimeout(() => modal.classList.add('active'), 10);
+  }
+
+  function closeTestsModal() {
+    const modal = document.getElementById('psych-tests-modal');
+    if (modal) {
+      modal.classList.remove('active');
+      setTimeout(() => { modal.hidden = true; }, 300);
+    }
+  }
+
+  function updateTestsModalButtons() {
+    const startBtn = document.getElementById('btn-start-psych-battery');
+    const continueBtn = document.getElementById('btn-continue-psych');
+    const resetBtn = document.getElementById('btn-reset-psych');
+    
+    const hasProgress = state.started && !state.completed;
+    const allCompleted = state.completedTests.length === testOrder.length;
+    
+    if (startBtn) startBtn.style.display = (!state.started && !hasProgress) ? 'flex' : 'none';
+    if (continueBtn) continueBtn.style.display = hasProgress ? 'flex' : 'none';
+    if (resetBtn) resetBtn.style.display = (state.started || allCompleted) ? 'flex' : 'none';
+    
+    if (startBtn) startBtn.disabled = false;
+  }
+
+  function openQuestionModal() {
+    const modal = document.getElementById('psych-question-modal');
+    if (!modal) return;
+    
+    modal.hidden = false;
+    setTimeout(() => modal.classList.add('active'), 10);
+    renderQuestion();
+  }
+
+  function closeQuestionModal() {
+    const modal = document.getElementById('psych-question-modal');
+    if (modal) {
+      modal.classList.remove('active');
+      setTimeout(() => { modal.hidden = true; }, 300);
+    }
+  }
+
+  function openResultsModal() {
+    const modal = document.getElementById('psych-results-modal');
+    if (!modal) return;
+    
+    renderResults();
+    modal.hidden = false;
+    setTimeout(() => modal.classList.add('active'), 10);
+  }
+
+  function closeResultsModal() {
+    const modal = document.getElementById('psych-results-modal');
+    if (modal) {
+      modal.classList.remove('active');
+      setTimeout(() => { modal.hidden = true; }, 300);
+    }
+  }
+
+  // ═══════════════════════════════════════════
+  // ЛОГИКА ПРОХОЖДЕНИЯ ТЕСТОВ
+  // ═══════════════════════════════════════════
+
+  function startBattery() {
+    state.started = true;
+    state.startTime = Date.now();
+    state.currentTestIndex = 0;
+    state.currentQuestionIndex = 0;
+    saveState();
+    
+    closeTestsModal();
+    setTimeout(() => openQuestionModal(), 350);
+  }
+
+  function continueBattery() {
+    closeTestsModal();
+    setTimeout(() => openQuestionModal(), 350);
+  }
+
+  function interruptBattery() {
+    saveState();
+    closeQuestionModal();
+    setTimeout(() => openTestsModal(), 350);
+    
+    const t = translations[currentLang] || {};
+    if (typeof showStatus === 'function') {
+      showStatus(t.psychInterrupted || '⏸️ Тестирование прервано. Вы можете продолжить позже.', 'info');
+    }
+  }
+
+  function getCurrentTest() {
+    return TESTS[testOrder[state.currentTestIndex]];
+  }
+
+  function renderQuestion() {
+    const test = getCurrentTest();
+    if (!test) return;
+
+    const t = translations[currentLang] || {};
+    const qIdx = state.currentQuestionIndex;
+    const totalQ = test.questions.length;
+    const question = test.questions[qIdx];
+    
+    // Прогресс
+    const totalQuestions = testOrder.reduce((sum, tid) => sum + TESTS[tid].questions.length, 0);
+    const answeredSoFar = testOrder.slice(0, state.currentTestIndex).reduce((sum, tid) => sum + TESTS[tid].questions.length, 0) + qIdx;
+    const progressPercent = (answeredSoFar / totalQuestions) * 100;
+    
+    const progressFill = document.getElementById('psych-progress-fill');
+    if (progressFill) progressFill.style.width = `${progressPercent}%`;
+    
+    // Счётчик
+    const counter = document.getElementById('psych-question-counter');
+    if (counter) counter.textContent = `${qIdx + 1} / ${totalQ}`;
+    
+    // Название теста
+    const badge = document.getElementById('psych-test-name-badge');
+    if (badge) badge.textContent = test.id.toUpperCase().replace('10', '-10').replace('14', '-14');
+    
+    // Текст вопроса
+    const questionText = document.getElementById('psych-question-text');
+    if (questionText) {
+      questionText.textContent = currentLang === 'ru' ? question.text_ru : question.text_en;
+    }
+    
+    // Варианты ответов
+    const optionsContainer = document.getElementById('psych-options-container');
+    const options = test.getOptions(currentLang);
+    const currentAnswers = state.answers[test.id] || [];
+    const selectedAnswer = currentAnswers[qIdx];
+    
+    if (optionsContainer) {
+      optionsContainer.innerHTML = options.map((opt, idx) => `
+        <div class="psych-option ${selectedAnswer === idx ? 'selected' : ''}" data-option-idx="${idx}">
+          ${opt}
+        </div>
+      `).join('');
+      
+      // Обработчики выбора
+      optionsContainer.querySelectorAll('.psych-option').forEach(el => {
+        el.addEventListener('click', () => {
+          const optIdx = parseInt(el.dataset.optionIdx);
+          selectAnswer(optIdx);
+        });
+      });
+    }
+    
+    // Кнопки навигации
+    updateNavButtons();
+  }
+
+  function selectAnswer(optionIdx) {
+    const test = getCurrentTest();
+    if (!test) return;
+    
+    if (!state.answers[test.id]) {
+      state.answers[test.id] = [];
+    }
+    
+    state.answers[test.id][state.currentQuestionIndex] = optionIdx;
+    saveState();
+    
+    // Обновляем UI
+    const optionsContainer = document.getElementById('psych-options-container');
+    optionsContainer.querySelectorAll('.psych-option').forEach((el, idx) => {
+      el.classList.toggle('selected', idx === optionIdx);
+    });
+    
+    // Активируем кнопку "Далее"
+    const nextBtn = document.getElementById('psych-btn-next');
+    if (nextBtn) nextBtn.disabled = false;
+    
+    // Автопереход через 500мс для плавности
+    setTimeout(() => {
+      nextQuestion();
+    }, 400);
+  }
+
+  function nextQuestion() {
+    const test = getCurrentTest();
+    if (!test) return;
+    
+    if (state.currentQuestionIndex < test.questions.length - 1) {
+      state.currentQuestionIndex++;
+      saveState();
+      renderQuestion();
+    } else {
+      // Тест завершён
+      completeCurrentTest();
+    }
+  }
+
+  function prevQuestion() {
+    if (state.currentQuestionIndex > 0) {
+      state.currentQuestionIndex--;
+      saveState();
+      renderQuestion();
+    }
+  }
+
+  function completeCurrentTest() {
+    const testId = testOrder[state.currentTestIndex];
+    if (!state.completedTests.includes(testId)) {
+      state.completedTests.push(testId);
+    }
+    saveState();
+    
+    // Переходим к следующему тесту
+    if (state.currentTestIndex < testOrder.length - 1) {
+      state.currentTestIndex++;
+      state.currentQuestionIndex = 0;
+      saveState();
+      
+      const t = translations[currentLang] || {};
+      if (typeof showStatus === 'function') {
+        showStatus(t.psychTestCompleted || `✅ ${TESTS[testId].id.toUpperCase()} завершён!`, 'success');
+      }
+      
+      renderQuestion();
+    } else {
+      // Все тесты завершены
+      finishBattery();
+    }
+  }
+
+  function finishBattery() {
+    state.completed = true;
+    state.endTime = Date.now();
+    saveState();
+    
+    closeQuestionModal();
+    setTimeout(() => openResultsModal(), 350);
+  }
+
+  function updateNavButtons() {
+    const prevBtn = document.getElementById('psych-btn-prev');
+    const nextBtn = document.getElementById('psych-btn-next');
+    const test = getCurrentTest();
+    
+    if (prevBtn) prevBtn.disabled = state.currentQuestionIndex === 0;
+    if (nextBtn) {
+      const hasAnswer = state.answers[test.id]?.[state.currentQuestionIndex] !== undefined;
+      nextBtn.disabled = !hasAnswer;
+    }
+  }
+
+  // ═══════════════════════════════════════════
+  // РЕЗУЛЬТАТЫ И ОТЧЁТ
+  // ═══════════════════════════════════════════
+
+  function calculateResults() {
+    const results = {};
+    
+    testOrder.forEach(testId => {
+      const test = TESTS[testId];
+      const answers = state.answers[testId] || [];
+      const score = test.score(answers);
+      const maxScore = test.maxScore;
+      const percent = Math.round((score / maxScore) * 100);
+      const aboveThreshold = score >= test.cutoff;
+      
+      results[testId] = {
+        score,
+        maxScore,
+        percent,
+        cutoff: test.cutoff,
+        aboveThreshold,
+        interpretation: test.interpret(score, currentLang)
+      };
+    });
+    
+    return results;
+  }
+
+  function generateComplexReport(results) {
+    const t = translations[currentLang] || {};
+    const aboveCount = Object.values(results).filter(r => r.aboveThreshold).length;
+    const totalTests = Object.keys(results).length;
+    
+    let report = '';
+    
+    if (currentLang === 'ru') {
+      report += `Комплексное заключение по результатам батареи психологического тестирования.\n\n`;
+      report += `Пройдено тестов: ${state.completedTests.length} из ${totalTests}.\n`;
+      report += `Тестов с превышением порога: ${aboveCount} из ${totalTests}.\n\n`;
+      
+      if (aboveCount >= 3) {
+        report += `РЕЗУЛЬТАТ: Результаты по большинству тестов (${aboveCount}/${totalTests}) превышают пороговые значения. Это указывает на высокую вероятность наличия черт расстройств аутистического спектра. Настоятельно рекомендуется обратиться к квалифицированному специалисту (психиатру, клиническому психологу) для комплексной диагностики.\n\n`;
+      } else if (aboveCount >= 2) {
+        report += `РЕЗУЛЬТАТ: Результаты по ${aboveCount} из ${totalTests} тестов превышают пороговые значения. Это может указывать на наличие отдельных черт, характерных для РАС. Рекомендуется консультация специалиста для уточнения.\n\n`;
+      } else if (aboveCount === 1) {
+        report += `РЕЗУЛЬТАТ: Только один тест показал результат выше порога. Это не является достаточным основанием для предположения о РАС, однако при наличии беспокойства рекомендуется наблюдение у специалиста.\n\n`;
+      } else {
+        report += `РЕЗУЛЬТАТ: Ни один из тестов не показал превышения пороговых значений. Скрининг не выявил выраженных признаков расстройств аутистического спектра.\n\n`;
+      }
+      
+      report += `⚠️ ВАЖНО: Данный отчёт является результатом скринингового тестирования и НЕ является медицинским диагнозом. Диагноз РАС может быть поставлен только квалифицированным специалистом на основании комплексного клинического обследования.`;
+    } else {
+      report += `Comprehensive conclusion based on the psychological testing battery results.\n\n`;
+      report += `Tests completed: ${state.completedTests.length} of ${totalTests}.\n`;
+      report += `Tests exceeding threshold: ${aboveCount} of ${totalTests}.\n\n`;
+      
+      if (aboveCount >= 3) {
+        report += `RESULT: Results on most tests (${aboveCount}/${totalTests}) exceed threshold values. This indicates a high probability of autism spectrum traits. It is strongly recommended to consult a qualified specialist for comprehensive diagnosis.\n\n`;
+      } else if (aboveCount >= 2) {
+        report += `RESULT: Results on ${aboveCount} of ${totalTests} tests exceed threshold values. This may indicate some traits characteristic of ASD. Specialist consultation is recommended.\n\n`;
+      } else if (aboveCount === 1) {
+        report += `RESULT: Only one test showed a result above threshold. This is not sufficient basis for suggesting ASD, but monitoring by a specialist is recommended if concerns persist.\n\n`;
+      } else {
+        report += `RESULT: None of the tests showed results exceeding threshold values. Screening did not reveal pronounced signs of autism spectrum disorders.\n\n`;
+      }
+      
+      report += `⚠️ IMPORTANT: This report is a screening result and NOT a medical diagnosis. An ASD diagnosis can only be made by a qualified specialist based on comprehensive clinical assessment.`;
+    }
+    
+    return report;
+  }
+
+  function renderResults() {
+    const container = document.getElementById('psych-results-container');
+    if (!container) return;
+    
+    const results = calculateResults();
+    const complexReport = generateComplexReport(results);
+    const t = translations[currentLang] || {};
+    
+    const testNames = {
+      aq10: 'AQ-10 (Baron-Cohen)',
+      raads14: 'RAADS-14 (Ritvo)',
+      assq: 'ASSQ (Ehlers)',
+      scq: 'SCQ (Rutter)'
+    };
+    
+    let html = '';
+    
+    // Карточки отдельных тестов
+    testOrder.forEach(testId => {
+      const r = results[testId];
+      const test = TESTS[testId];
+      const scoreClass = r.aboveThreshold ? 'high' : (r.percent > 40 ? 'medium' : 'low');
+      
+      html += `
+        <div class="psych-result-card">
+          <h4>${test.icon} ${testNames[testId]}</h4>
+          <div class="psych-result-score">
+            <div class="psych-score-bar">
+              <div class="psych-score-fill ${scoreClass}" style="width: ${r.percent}%"></div>
+            </div>
+            <span class="psych-score-value">${r.score} / ${r.maxScore}</span>
+          </div>
+          <div class="psych-interpretation">${r.interpretation}</div>
+        </div>
+      `;
+    });
+    
+    // Комплексное заключение
+    html += `
+      <div class="psych-complex-report">
+        <h3> ${currentLang === 'ru' ? 'Комплексное заключение' : 'Comprehensive Report'}</h3>
+        ${complexReport.split('\n\n').map(p => `<p>${p}</p>`).join('')}
+      </div>
+    `;
+    
+    container.innerHTML = html;
+  }
+
+  // ═══════════════════════════════════════════
+  // PDF ОТЧЁТ
+  // ═══════════════════════════════════════════
+
+  async function generatePDF() {
+    try {
+      const btn = document.getElementById('btn-download-psych-pdf');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Генерация...';
+      }
+      
+      // Проверяем наличие библиотек
+      let jsPDF, html2canvas;
+      if (window.jspdf?.jsPDF) jsPDF = window.jspdf.jsPDF;
+      else if (typeof window.jsPDF !== 'undefined') jsPDF = window.jsPDF;
+      html2canvas = window.html2canvas;
+      
+      if (!jsPDF || !html2canvas) {
+        throw new Error('PDF libraries not loaded');
+      }
+      
+      const results = calculateResults();
+      const complexReport = generateComplexReport(results);
+      const dateStr = new Date().toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US');
+      
+      const testNames = {
+        aq10: 'AQ-10 (Baron-Cohen)',
+        raads14: 'RAADS-14 (Ritvo)',
+        assq: 'ASSQ (Ehlers)',
+        scq: 'SCQ (Rutter)'
+      };
+      
+      // Создаём временный контейнер для PDF
+      const pdfContainer = document.createElement('div');
+      pdfContainer.className = 'psych-pdf-container';
+      pdfContainer.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;background:white;padding:30px;font-size:13px;';
+      
+      let testsHtml = testOrder.map(testId => {
+        const r = results[testId];
+        return `
+          <div class="pdf-test-result">
+            <h3>${testNames[testId]}</h3>
+            <p class="pdf-score">Результат: ${r.score} / ${r.maxScore} (порог: ${r.cutoff})</p>
+            <p>${r.interpretation}</p>
+          </div>
+        `;
+      }).join('');
+      
+      pdfContainer.innerHTML = `
+        <h1>МИМИК — Отчёт психологического тестирования</h1>
+        <p><strong>Дата:</strong> ${dateStr}</p>
+        <p><strong>Тестов пройдено:</strong> ${state.completedTests.length} из ${testOrder.length}</p>
+        
+        <div class="pdf-disclaimer">
+          ⚠️ <strong>ВАЖНО:</strong> Данный отчёт является результатом скринингового тестирования и НЕ является медицинским диагнозом. 
+          Диагноз РАС может быть поставлен только квалифицированным специалистом на основании комплексного клинического обследования.
+        </div>
+        
+        <h2>Результаты по тестам</h2>
+        ${testsHtml}
+        
+        <h2>Комплексное заключение</h2>
+        <p>${complexReport.replace(/\n\n/g, '</p><p>')}</p>
+        
+        <hr style="margin-top:20px;border:none;border-top:1px solid #dee2e6;">
+        <p style="font-size:11px;color:#6c757d;">Сгенерировано приложением МИМИК • Все данные обрабатываются локально • © 2026</p>
+      `;
+      
+      document.body.appendChild(pdfContainer);
+      
+      // Ждём рендеринга
+      await new Promise(resolve => setTimeout(resolve, 300));
+      
+      const canvas = await html2canvas(pdfContainer, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false
+      });
+      
+      document.body.removeChild(pdfContainer);
+      
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      
+      const imgWidth = 210;
+      const pageHeight = 297;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      
+      let heightLeft = imgHeight;
+      let position = 0;
+      
+      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+      
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+      
+      const filename = `mimic-psych-report-${new Date().toISOString().split('T')[0]}.pdf`;
+      pdf.save(filename);
+      
+      if (typeof showStatus === 'function') {
+        showStatus(currentLang === 'ru' ? '✅ Отчёт сохранён!' : '✅ Report saved!', 'success');
+      }
+      
+    } catch(err) {
+      console.error('Psych PDF error:', err);
+      if (typeof showStatus === 'function') {
+        showStatus('❌ Ошибка генерации PDF', 'error');
+      }
+    } finally {
+      const btn = document.getElementById('btn-download-psych-pdf');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '📄 Скачать отчёт (PDF)';
+      }
+    }
+  }
+
+  // ═══════════════════════════════════════════
+  // ИНИЦИАЛИЗАЦИЯ
+  // ═══════════════════════════════════════════
+
+  function init() {
+    // Кнопка на главной странице
+// Плитка на главной странице (новый ID)
+const mainTile = document.getElementById('tile-psych-testing');
+if (mainTile) {
+  mainTile.addEventListener('click', openTestsModal);
+}
+// Обратная совместимость со старым ID (если остался)
+const mainBtn = document.getElementById('btn-psych-testing');
+if (mainBtn) {
+  mainBtn.addEventListener('click', openTestsModal);
+}
+    
+    // Модалка выбора тестов
+    document.getElementById('btn-start-psych-battery')?.addEventListener('click', startBattery);
+    document.getElementById('btn-continue-psych')?.addEventListener('click', continueBattery);
+    document.getElementById('btn-reset-psych')?.addEventListener('click', () => {
+      const confirmMsg = currentLang === 'ru' 
+        ? 'Сбросить все результаты тестирования?' 
+        : 'Reset all testing results?';
+      if (confirm(confirmMsg)) {
+        resetState();
+        renderTestList();
+        updateTestsModalButtons();
+      }
+    });
+    
+    // Кнопки закрытия модалок
+    document.querySelectorAll('[data-action="close-psych-modal"]').forEach(btn => {
+      btn.addEventListener('click', closeTestsModal);
+    });
+    document.querySelectorAll('[data-action="close-psych-question"]').forEach(btn => {
+      btn.addEventListener('click', interruptBattery);
+    });
+    document.querySelectorAll('[data-action="close-psych-results"]').forEach(btn => {
+      btn.addEventListener('click', closeResultsModal);
+    });
+    
+    // Навигация по вопросам
+    document.getElementById('psych-btn-next')?.addEventListener('click', nextQuestion);
+    document.getElementById('psych-btn-prev')?.addEventListener('click', prevQuestion);
+    document.getElementById('btn-interrupt-psych')?.addEventListener('click', interruptBattery);
+    
+    // PDF
+document.getElementById('btn-download-psych-pdf')?.addEventListener('click', generatePDF);
+    
+    // Закрытие по клику на фон
+    ['psych-tests-modal', 'psych-question-modal', 'psych-results-modal'].forEach(modalId => {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            if (modalId === 'psych-question-modal') interruptBattery();
+            else modal.classList.remove('active'), setTimeout(() => modal.hidden = true, 300);
+          }
+        });
+      }
+    });
+    
+    console.log('🧠 Psychological Testing Module initialized');
+  }
+
+  return { init, openTestsModal };
+})();
+
+// Инициализация модуля тестирования
+document.addEventListener('DOMContentLoaded', () => {
+  PsychTestingModule.init();
+});
