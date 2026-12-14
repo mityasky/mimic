@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192x192.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-	<meta name="google-site-verification" content="V8rUjLhiVPqpMxFJtyCXsHnamdwN36vDQCdkcpJdXsg" />
+  <meta name="google-site-verification" content="IghYSaXB0N5YBv-GAIvejIsRMPBGiZ99C2VteG7VNAA" />
   <title data-i18n="pageTitle">МИМИК</title>
   <link rel="stylesheet" href="style.css">
   <meta name="description" data-i18n="pageDescription" content="Бесплатный онлайн-тренажёр для обучения распознаванию эмоций. Помогает детям с аутизмом (РАС) развивать эмоциональный интеллект через игру с камерой, A free online emotion recognition training tool. Helps children with autism (ASD) develop emotional intelligence through camera play.">
@@ -204,6 +204,7 @@
 		<li data-i18n="newsItem14"></li>
 		<li data-i18n="newsItem15"></li>
 		<li data-i18n="newsItem16"></li>
+		<li data-i18n="newsItem17"></li>
       </ul>
 
       <h4 data-i18n="newsPlanned">В разработке</h4>
@@ -437,6 +438,36 @@
     <div class="tile-sub" data-i18n="tileEchoSub">Игра с собой</div>
   </div>
 </button>
+
+<!-- КНОПКА ПСИХОЛОГИЧЕСКОГО ТЕСТИРОВАНИЯ (стиль аналогично плиткам) -->
+<div class="mode-tile psych-test-tile" id="tile-psych-testing" data-action="open-psych-tests">
+  <div class="tile-icon">
+    <!-- Кастомная иконка: профиль головы с мозгом и лупой -->
+    <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Профиль головы -->
+      <path d="M62 12 C40 12 26 28 26 46 C26 56 30 64 36 70 L36 82 C36 86 40 88 44 88 L68 88 C72 88 76 86 76 82 L76 72 C84 66 90 56 90 46 C90 28 78 12 62 12Z" 
+        stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <!-- Мозг (волнистая линия внутри головы) -->
+      <path d="M46 42 C48 38 52 36 55 38 C58 36 62 38 63 42 C66 43 67 47 65 50 C67 53 65 57 62 57 C61 60 57 61 55 59 C52 61 48 60 47 57 C44 56 43 52 45 49 C43 46 44 43 46 42Z" 
+        stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <!-- Линии-детали мозга -->
+      <path d="M55 38 L55 59" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      <path d="M48 48 L62 48" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+      <!-- Лупа (внизу справа, перекрывает голову) -->
+      <circle cx="76" cy="76" r="12" stroke="var(--primary)" stroke-width="3" fill="var(--bg-card)"/>
+      <line x1="85" y1="85" x2="94" y2="94" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Галочка внутри лупы -->
+      <path d="M71 76 L75 80 L81 72" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Пульс-точка (сигнал активности) -->
+      <circle cx="40" cy="28" r="2.5" fill="var(--primary)" opacity="0.6"/>
+      <circle cx="70" cy="22" r="2" fill="var(--primary)" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="tile-text">
+    <span class="tile-main" data-i18n="psychTestBtnTitle">Психологическое тестирование</span>
+    <span class="tile-sub" data-i18n="psychTestBtnSubtitle">Комплексная батарея скрининга РАС</span>
+  </div>
+</div>
 
 </section>
 
@@ -1309,6 +1340,85 @@
     <div class="consent-actions">
       <button class="btn-cancel" id="consent-cancel" data-i18n="consentCancel">Отмена</button>
       <button class="btn-send-email" id="consent-send" data-i18n="consentSend">✉️ Открыть почтовый клиент</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ МОДАЛЬНОЕ ОКНО: ВЫБОР ПСИХОЛОГИЧЕСКИХ ТЕСТОВ ═══ -->
+<div class="modal-overlay" id="psych-tests-modal" hidden>
+  <div class="modal-content psych-modal">
+    <button class="modal-close" data-action="close-psych-modal">&times;</button>
+    <h2 class="psych-modal-title" data-i18n="psychModalTitle">Батарея психологического тестирования</h2>
+    <p class="psych-modal-subtitle" data-i18n="psychModalSubtitle">Комплексный скрининг расстройств аутистического спектра. Для формирования отчёта необходимо пройти все тесты.</p>
+    
+    <div class="psych-disclaimer">
+      <span class="disclaimer-icon">⚠️</span>
+      <span data-i18n="psychDisclaimer">Результаты тестирования являются скрининговыми и НЕ являются медицинским диагнозом. Для постановки диагноза необходимо обратиться к квалифицированному специалисту (психиатру, неврологу, клиническому психологу).</span>
+    </div>
+
+    <div class="psych-tests-list" id="psych-tests-list">
+      <!-- Генерируется динамически -->
+    </div>
+
+    <div class="psych-modal-actions">
+      <button class="psych-btn psych-btn-primary" id="btn-start-psych-battery" data-i18n="psychStartBattery">🚀 Начать тестирование</button>
+      <button class="psych-btn psych-btn-secondary" id="btn-continue-psych" style="display:none;" data-i18n="psychContinueBattery">▶️ Продолжить</button>
+      <button class="psych-btn psych-btn-danger" id="btn-reset-psych" style="display:none;" data-i18n="psychResetBattery">🗑️ Сбросить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ МОДАЛЬНОЕ ОКНО: ПРОХОЖДЕНИЕ ТЕСТА ═══ -->
+<div class="modal-overlay" id="psych-question-modal" hidden>
+  <div class="modal-content psych-modal">
+    <button class="modal-close" data-action="close-psych-question">&times;</button>
+    
+    <div class="psych-question-container">
+      <div class="psych-progress-bar">
+        <div class="psych-progress-fill" id="psych-progress-fill" style="width: 0%"></div>
+      </div>
+
+      <div class="psych-question-header">
+        <span class="psych-question-counter" id="psych-question-counter">1 / 10</span>
+        <span class="psych-question-test-name" id="psych-test-name-badge">AQ-10</span>
+      </div>
+
+      <p class="psych-question-text" id="psych-question-text">Загрузка вопроса...</p>
+
+      <div class="psych-options" id="psych-options-container">
+        <!-- Генерируется динамически -->
+      </div>
+    </div>
+
+    <div class="psych-nav-buttons">
+      <button class="psych-nav-btn" id="psych-btn-prev" disabled>← Назад</button>
+      <button class="psych-nav-btn psych-nav-btn-next" id="psych-btn-next" disabled>Далее →</button>
+    </div>
+
+    <div class="psych-modal-actions" style="border-top: none; margin-top: 8px; padding-top: 0;">
+      <button class="psych-btn psych-btn-danger" id="btn-interrupt-psych" data-i18n="psychInterrupt">⏸️ Прервать тестирование</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ МОДАЛЬНОЕ ОКНО: РЕЗУЛЬТАТЫ ═══ -->
+<div class="modal-overlay" id="psych-results-modal" hidden>
+  <div class="modal-content psych-modal">
+    <button class="modal-close" data-action="close-psych-results">&times;</button>
+    <h2 class="psych-modal-title" data-i18n="psychResultsTitle">📊 Результаты тестирования</h2>
+    
+    <div class="psych-disclaimer">
+      <span class="disclaimer-icon">⚠️</span>
+      <span data-i18n="psychResultsDisclaimer">Данные результаты не являются медицинским диагнозом. Обратитесь к специалисту для профессиональной оценки.</span>
+    </div>
+
+    <div class="psych-results-container" id="psych-results-container">
+      <!-- Генерируется динамически -->
+    </div>
+
+    <div class="psych-modal-actions">
+      <!--<button class="psych-btn psych-btn-primary" id="btn-download-psych-pdf">📄 Скачать отчёт (PDF)</button>-->
+      <button class="psych-btn psych-btn-secondary" data-action="close-psych-results">Закрыть</button>
     </div>
   </div>
 </div>
