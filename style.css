@@ -5831,7 +5831,7 @@ body.sensory-friendly .psych-test-tile:hover .tile-icon svg circle {
   flex: 1 1 0 !important;              /* равная ширина, все в одну строку */
   width: auto !important;
   max-width: none !important;          /* снимаем ограничение 460px */
-  min-height: 200px !important;        /* компактнее, т.к. 4 в ряд */
+  min-height: 350px !important;        /* компактнее, т.к. 4 в ряд */
   padding: 18px 14px !important;
   gap: 8px !important;
   border-radius: 22px !important;
@@ -5841,7 +5841,7 @@ body.sensory-friendly .psych-test-tile:hover .tile-icon svg circle {
 .mode-tile .tile-icon {
   width: 84px !important;
   height: 200px !important;
-  margin-bottom: 4px !important;
+  margin-bottom: -34px !important;
 }
 
 .mode-tile .tile-main {
